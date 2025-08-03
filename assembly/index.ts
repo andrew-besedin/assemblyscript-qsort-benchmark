@@ -5,57 +5,45 @@
 //   end: i32 = 0;
 // }
 
-export function qsort(array: Int32Array): Int32Array {
-  const stack: Array<i32> = new Array<i32>(array.length * 6); // 
-  let sp = 0; // stack pointer
+function qsort_part(array: Int32Array, start: i32, end: i32): void {
 
-  // Push initial bounds
-  stack[sp++] = 0;
-  stack[sp++] = array.length - 1;
+  if (start < end) {
+    const pivotId = end;
+    const pivot = array[pivotId];
 
-
-  while (sp > 0) {
-    const end = stack[--sp];
-    const start = stack[--sp];
-
-    if (start < end) {
-      const pivotId = end;
-      const pivot = array[pivotId];
-
-      let currSwapId = start;
-      for (let i = start; i < end; i++) {
-        if (array[i] <= pivot) {
-          const temp = array[i];
-          array[i] = array[currSwapId];
-          array[currSwapId] = temp;
-          currSwapId++;
-        }
-      }
-
-      array[pivotId] = array[currSwapId];
-      array[currSwapId] = pivot;
-
-      
-      if (currSwapId - 1 > start) {
-        // Push left
-        stack[sp++] = start;
-        stack[sp++] = currSwapId - 1;
-      }
-
-      if (currSwapId + 1 < end) {
-        // Push right
-        stack[sp++] = currSwapId + 1;
-        stack[sp++] = end;
+    let currSwapId = start;
+    for (let i = start; i < end; i++) {
+      if (array[i] <= pivot) {
+        const temp = array[i];
+        array[i] = array[currSwapId];
+        array[currSwapId] = temp;
+        currSwapId++;
       }
     }
+
+    array[pivotId] = array[currSwapId];
+    array[currSwapId] = pivot;
+
+    
+    if (currSwapId - 1 > start) {
+      // Push left
+      qsort_part(array, start, currSwapId - 1);
+    }
+
+    if (currSwapId + 1 < end) {
+      // Push right
+      qsort_part(array, currSwapId + 1, end);
+    }
+  
   }
 
+}
+
+export function qsort(array: Int32Array): Int32Array {
+  qsort_part(array, 0, array.length - 1);
   return array;
 }
 
 export function garbageCollect(): void {
-  // This function is intentionally left empty.
-  // It is used to trigger garbage collection in AssemblyScript.
-  // The actual garbage collection is handled by the AssemblyScript runtime.
   __collect();
 }

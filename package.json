@@ -5,7 +5,7 @@
   "scripts": {
     "test": "node tests",
     "asbuild:debug": "asc assembly/index.ts --target debug",
-    "asbuild:release": "asc assembly/index.ts --optimizeLevel=3 --converge --noAssert --uncheckedBehavior=always --runtime=minimal",
+    "asbuild:release": "asc assembly/index.ts --optimizeLevel=3 --converge --noAssert --uncheckedBehavior=always --runtime=minimal --target=release",
     "asbuild": "npm run asbuild:debug && npm run asbuild:release",
     "start": "npx serve ."
   },
